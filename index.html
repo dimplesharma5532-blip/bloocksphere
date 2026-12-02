@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockSphere | Explore Blockchain</title>
+  <meta name="description" content="A beginner-friendly technology blog about blockchain, its working, applications, and future.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17233b;
+      --muted: #65718a;
+      --teal: #0e8f83;
+      --teal-dark: #087368;
+      --mint: #e9fbf7;
+      --paper: #f7fafc;
+      --line: #e5edf2;
+    }
+    * { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+    .navbar { background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .brand-mark { color: var(--teal); font-size: 1.45rem; }
+    .navbar-brand { font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+    .nav-link { color: #536078; font-weight: 600; font-size: .92rem; }
+    .nav-link:hover, .nav-link.active { color: var(--teal); }
+    .btn-primary-custom { background: var(--teal); color: #fff; border: 0; border-radius: 999px; padding: .78rem 1.3rem; font-weight: 700; }
+    .btn-primary-custom:hover { background: var(--teal-dark); color: #fff; transform: translateY(-1px); }
+    .btn-outline-custom { border: 1px solid #b8dcd6; color: var(--teal-dark); border-radius: 999px; padding: .75rem 1.2rem; font-weight: 700; }
+    .btn-outline-custom:hover { background: var(--mint); color: var(--teal-dark); }
+    .hero { background: radial-gradient(circle at 80% 25%, #c7f4e9 0, transparent 27%), linear-gradient(135deg, #f1fffb, #f6f8ff 75%); overflow: hidden; }
+    .eyebrow { color: var(--teal-dark); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 800; }
+    .hero h1 { font-size: clamp(2.7rem, 6vw, 5.1rem); line-height: 1.03; letter-spacing: -.065em; font-weight: 850; }
+    .hero h1 span { color: var(--teal); }
+    .hero p { color: var(--muted); max-width: 560px; line-height: 1.8; }
+    .hero-art { min-height: 330px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(330px, 80vw); aspect-ratio: 1; border: 1px solid #a8ded4; border-radius: 50%; display: grid; place-items: center; position: relative; background: rgba(255,255,255,.45); }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px dashed #9ed4ca; border-radius: 50%; inset: 22px; }
+    .orbit:after { inset: 55px; }
+    .chain-node { position: absolute; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #fff; color: var(--teal); box-shadow: 0 12px 30px rgba(22,91,86,.13); font-size: 2rem; }
+    .chain-node.center { width: 105px; height: 105px; border-radius: 30px; font-size: 3rem; background: var(--teal); color: white; z-index: 2; }
+    .node-one { top: 4%; left: 39%; } .node-two { right: 0; top: 42%; } .node-three { bottom: 3%; left: 39%; } .node-four { left: 0; top: 42%; }
+    .section-pad { padding: 5.2rem 0; }
+    .section-title { font-weight: 850; letter-spacing: -.045em; }
+    .section-sub { color: var(--muted); max-width: 650px; line-height: 1.75; }
+    .feature-card, .topic-card { height: 100%; border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem; background: #fff; transition: .25s ease; }
+    .feature-card:hover, .topic-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(27,55,82,.08); border-color: #b9e5dc; }
+    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--mint); color: var(--teal); font-size: 1.35rem; margin-bottom: 1.15rem; }
+    .soft-section { background: var(--paper); }
+    .step-number { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+    .step { display: flex; gap: 1rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .compare-table { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+    .compare-table th { background: #eef9f6; color: #24544e; }
+    .compare-table td, .compare-table th { padding: 1rem; vertical-align: middle; }
+    .application-card { border-radius: 20px; padding: 1.35rem; background: #fff; border: 1px solid var(--line); height: 100%; }
+    .application-card i { font-size: 1.6rem; color: var(--teal); }
+    .quiz-wrap { background: linear-gradient(135deg, #eafff8, #f2f5ff); border-radius: 28px; padding: clamp(1.4rem, 4vw, 3rem); }
+    .quiz-option { display: block; width: 100%; text-align: left; border: 1px solid #dce8eb; background: #fff; padding: 1rem; border-radius: 14px; margin: .65rem 0; cursor: pointer; }
+    .quiz-option:hover { border-color: var(--teal); background: #f7fffc; }
+    .quiz-option.selected { border-color: var(--teal); background: var(--mint); }
+    #quizFeedback { min-height: 1.5rem; font-weight: 700; }
+    footer { background: #14233a; color: #d9e3ee; }
+    footer a { color: #bceee4; text-decoration: none; }
+    .back-top { position: fixed; bottom: 22px; right: 22px; z-index: 1000; width: 46px; height: 46px; border-radius: 50%; background: var(--teal); color: white; border: 0; box-shadow: 0 8px 22px #0e8f8340; display: none; }
+    @media (max-width: 767px) { .section-pad { padding: 3.8rem 0; } .hero-art { min-height: 270px; } .orbit { width: 260px; } .chain-node { width: 58px; height: 58px; font-size: 1.5rem; border-radius: 18px; } .chain-node.center { width: 82px; height: 82px; font-size: 2.4rem; } }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home"><i class="bi bi-boxes brand-mark"></i> BlockSphere</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#basics">Blockchain Basics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#working">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#applications">Applications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#future">Future</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-primary-custom btn-sm px-3" href="#quiz">Take Quiz <i class="bi bi-arrow-up-right"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container py-5">
+    <div class="row align-items-center g-4 py-lg-4">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-3"><i class="bi bi-lightning-charge-fill"></i> The technology behind trust</div>
+        <h1>Understand the<br><span>Blockchain.</span></h1>
+        <p class="mt-4">Explore the technology changing how information is recorded, shared, and verified. Learn blockchain in simple words—from blocks and chains to real-world applications.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-primary-custom" href="#basics">Explore Blockchain <i class="bi bi-arrow-right ms-1"></i></a>
+          <a class="btn btn-outline-custom" href="#working">How It Works</a>
+        </div>
+        <div class="d-flex gap-4 mt-4 small text-secondary">
+          <span><i class="bi bi-book me-1 text-success"></i> Beginner friendly</span>
+          <span><i class="bi bi-diagram-3 me-1 text-success"></i> Tech explained</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art" aria-label="Illustration of connected blockchain blocks">
+          <div class="orbit">
+            <div class="chain-node center"><i class="bi bi-boxes"></i></div>
+            <div class="chain-node node-one"><i class="bi bi-cube"></i></div>
+            <div class="chain-node node-two"><i class="bi bi-link-45deg"></i></div>
+            <div class="chain-node node-three"><i class="bi bi-cube-fill"></i></div>
+            <div class="chain-node node-four"><i class="bi bi-shield-check"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section-pad" id="basics">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="eyebrow mb-2">01 / The basics</div>
+      <h2 class="section-title display-5">What is Blockchain?</h2>
+      <p class="section-sub mx-auto mt-3">A blockchain is a shared digital record that stores information in groups called blocks. These blocks are connected in a sequence using cryptography, making records difficult to change unnoticed.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature-card"><div class="icon-box"><i class="bi bi-journal-check"></i></div><h5 class="fw-bold">Shared Ledger</h5><p class="text-secondary mb-0">A record of transactions or data that can be shared among participants in a network.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="icon-box"><i class="bi bi-link"></i></div><h5 class="fw-bold">Connected Blocks</h5><p class="text-secondary mb-0">Each block contains data and a reference to the previous block, forming a chain.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="icon-box"><i class="bi bi-shield-lock"></i></div><h5 class="fw-bold">Tamper-evident</h5><p class="text-secondary mb-0">Cryptographic hashes help reveal changes made to recorded information.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section" id="working">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="eyebrow mb-2">02 / The process</div>
+        <h2 class="section-title display-5">How does Blockchain work?</h2>
+        <p class="section-sub mt-3">A simplified view of how a transaction can become part of a blockchain.</p>
+        <div class="mt-4 d-flex flex-column gap-3">
+          <div class="step"><div class="step-number">1</div><div><h6 class="fw-bold mb-1">Transaction is created</h6><p class="text-secondary small mb-0">A participant requests a transaction or submits data.</p></div></div>
+          <div class="step"><div class="step-number">2</div><div><h6 class="fw-bold mb-1">Network verifies it</h6><p class="text-secondary small mb-0">Network rules and a consensus process are used to validate it.</p></div></div>
+          <div class="step"><div class="step-number">3</div><div><h6 class="fw-bold mb-1">A block is formed</h6><p class="text-secondary small mb-0">Validated records are grouped into a new block.</p></div></div>
+          <div class="step"><div class="step-number">4</div><div><h6 class="fw-bold mb-1">Block joins the chain</h6><p class="text-secondary small mb-0">The block is linked to earlier blocks and shared according to the network.</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="bg-white rounded-4 p-4 p-md-5 border">
+          <div class="eyebrow mb-3">A simple chain</div>
+          <div class="d-flex flex-column flex-sm-row align-items-center gap-2 text-center">
+            <div class="border rounded-4 p-3 flex-fill w-100"><i class="bi bi-box text-success fs-2"></i><h6 class="fw-bold mt-2">Block 01</h6><small class="text-secondary">Previous: Genesis</small></div>
+            <i class="bi bi-arrow-right text-success fs-4 d-none d-sm-block"></i><i class="bi bi-arrow-down text-success d-sm-none"></i>
+            <div class="border rounded-4 p-3 flex-fill w-100"><i class="bi bi-box text-success fs-2"></i><h6 class="fw-bold mt-2">Block 02</h6><small class="text-secondary">Previous: Block 01</small></div>
+            <i class="bi bi-arrow-right text-success fs-4 d-none d-sm-block"></i><i class="bi bi-arrow-down text-success d-sm-none"></i>
+            <div class="border rounded-4 p-3 flex-fill w-100"><i class="bi bi-box text-success fs-2"></i><h6 class="fw-bold mt-2">Block 03</h6><small class="text-secondary">Previous: Block 02</small></div>
+          </div>
+          <div class="alert mt-4 mb-0 border-0" style="background:#e9fbf7;color:#27665d"><i class="bi bi-info-circle me-2"></i>Each block includes its own hash and a reference to the previous block's hash.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="types">
+  <div class="container">
+    <div class="text-center mb-5"><div class="eyebrow mb-2">03 / Network types</div><h2 class="section-title display-5">Different kinds of Blockchain</h2><p class="section-sub mx-auto mt-3">Blockchains can be designed with different access and control models.</p></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="topic-card"><div class="icon-box"><i class="bi bi-globe"></i></div><h5 class="fw-bold">Public</h5><p class="text-secondary small mb-0">Open networks where anyone can generally participate under the network rules.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="topic-card"><div class="icon-box"><i class="bi bi-building-lock"></i></div><h5 class="fw-bold">Private</h5><p class="text-secondary small mb-0">A network managed by an organization with restricted access.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="topic-card"><div class="icon-box"><i class="bi bi-people"></i></div><h5 class="fw-bold">Consortium</h5><p class="text-secondary small mb-0">A network governed by a group of selected organizations.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="topic-card"><div class="icon-box"><i class="bi bi-diagram-2"></i></div><h5 class="fw-bold">Hybrid</h5><p class="text-secondary small mb-0">Combines selected private data or processes with public features.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section" id="compare">
+  <div class="container">
+    <div class="text-center mb-5"><div class="eyebrow mb-2">04 / Quick comparison</div><h2 class="section-title display-5">Blockchain vs Traditional Database</h2><p class="section-sub mx-auto mt-3">Both store information, but their design and management can be different.</p></div>
+    <div class="table-responsive compare-table bg-white">
+      <table class="table mb-0">
+        <thead><tr><th>Feature</th><th>Blockchain</th><th>Traditional Database</th></tr></thead>
+        <tbody>
+          <tr><th>Control</th><td>May be shared across network participants</td><td>Usually managed by an owner or organization</td></tr>
+          <tr><th>Data changes</th><td>Records are typically append-oriented and tamper-evident</td><td>Records can usually be edited or deleted by authorized users</td></tr>
+          <tr><th>Verification</th><td>May use consensus and cryptographic methods</td><td>Uses database permissions and system controls</td></tr>
+          <tr><th>Best suited for</th><td>Shared records where multiple parties need coordination</td><td>Many everyday applications and centralized data management</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small text-secondary mt-3">Note: Blockchain is not automatically better for every use case. The right choice depends on the problem, performance needs, privacy, and governance.</p>
+  </div>
+</section>
+
+<section class="section-pad" id="applications">
+  <div class="container">
+    <div class="text-center mb-5"><div class="eyebrow mb-2">05 / Real-world uses</div><h2 class="section-title display-5">Where is Blockchain used?</h2><p class="section-sub mx-auto mt-3">Blockchain can support applications where shared records, traceability, or programmable agreements are useful.</p></div>
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-currency-exchange"></i><h5 class="fw-bold mt-3">Digital Assets</h5><p class="text-secondary small mb-0">Recording transfers of digital tokens on a blockchain network.</p></div></div>
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-truck"></i><h5 class="fw-bold mt-3">Supply Chain</h5><p class="text-secondary small mb-0">Tracking product movement and records across multiple organizations.</p></div></div>
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-file-earmark-lock"></i><h5 class="fw-bold mt-3">Digital Records</h5><p class="text-secondary small mb-0">Creating verifiable records or proofs for documents and credentials.</p></div></div>
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-code-square"></i><h5 class="fw-bold mt-3">Smart Contracts</h5><p class="text-secondary small mb-0">Programs that execute predefined actions when conditions are met.</p></div></div>
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-heart-pulse"></i><h5 class="fw-bold mt-3">Healthcare</h5><p class="text-secondary small mb-0">Supporting audit trails and controlled sharing of health-related records.</p></div></div>
+      <div class="col-sm-6 col-lg-4"><div class="application-card"><i class="bi bi-patch-check"></i><h5 class="fw-bold mt-3">Digital Identity</h5><p class="text-secondary small mb-0">Helping verify identity claims and credentials in suitable systems.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section" id="future">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6"><div class="eyebrow mb-2">06 / What's next</div><h2 class="section-title display-5">The Future of Blockchain</h2><p class="section-sub mt-3">Blockchain development continues to explore better performance, usability, privacy, and ways to connect different networks.</p>
+      <ul class="list-unstyled mt-4 d-grid gap-3">
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Scalable networks and Layer 2 solutions</li>
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Interoperability between blockchain networks</li>
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Improved privacy and identity tools</li>
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i>More practical enterprise and public-sector use cases</li>
+      </ul></div>
+      <div class="col-lg-6"><div class="p-4 p-md-5 bg-white border rounded-4"><div class="icon-box"><i class="bi bi-rocket-takeoff"></i></div><h4 class="fw-bold">Innovation with responsibility</h4><p class="text-secondary">The future of blockchain will depend not only on technology, but also on responsible design, security, regulation, energy choices, and real user needs.</p><a href="#quiz" class="btn btn-primary-custom mt-2">Test your knowledge <i class="bi bi-arrow-right ms-1"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="quiz">
+  <div class="container">
+    <div class="quiz-wrap mx-auto" style="max-width:850px">
+      <div class="text-center"><div class="eyebrow mb-2">Mini learning check</div><h2 class="section-title display-6">Test Your Blockchain Knowledge</h2><p class="text-secondary mt-2">Choose the correct answer and check your result.</p></div>
+      <div class="mt-4">
+        <h5 class="fw-bold" id="quizQuestion">1. What connects blocks in a blockchain?</h5>
+        <div id="quizOptions">
+          <button class="quiz-option" data-answer="0">A. A chain of cryptographic hash references</button>
+          <button class="quiz-option" data-answer="1">B. A single central spreadsheet</button>
+          <button class="quiz-option" data-answer="2">C. A web browser history</button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3"><button class="btn btn-primary-custom" id="checkQuiz">Check Answer</button><button class="btn btn-outline-custom" id="nextQuiz" hidden>Next Question <i class="bi bi-arrow-right"></i></button><span id="quizFeedback" role="status"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <a class="navbar-brand text-white d-flex align-items-center gap-2" href="#home"><i class="bi bi-boxes brand-mark"></i> BlockSphere</a>
+    <p class="small mb-0 text-center">Exploring blockchain, one block at a time.</p>
+    <div class="small"><a href="#home">Home</a> <span class="mx-2">·</span> <a href="#basics">Learn</a> <span class="mx-2">·</span> <a href="#quiz">Quiz</a></div>
+  </div>
+  <div class="container text-center mt-3"><small class="text-white-50">©️ 2026 BlockSphere | Educational Technology Blog</small></div>
+</footer>
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const quiz = [
+    { q: "1. What connects blocks in a blockchain?", options: ["A chain of cryptographic hash references", "A single central spreadsheet", "A web browser history"], correct: 0, explanation: "Correct! Hash references link blocks and help make changes detectable." },
+    { q: "2. What is a smart contract?", options: ["A paper agreement", "A program that runs predefined rules", "A type of computer monitor"], correct: 1, explanation: "Correct! Smart contracts are programs that execute actions when conditions are met." },
+    { q: "3. Which is a possible blockchain application?", options: ["Supply-chain traceability", "Only photo editing", "Increasing screen brightness"], correct: 0, explanation: "Correct! Blockchain can help track records across supply-chain participants." }
+  ];
+  let current = 0, selected = null, checked = false;
+  const questionEl = document.getElementById("quizQuestion");
+  const optionsEl = document.getElementById("quizOptions");
+  const feedbackEl = document.getElementById("quizFeedback");
+  const checkBtn = document.getElementById("checkQuiz");
+  const nextBtn = document.getElementById("nextQuiz");
+  function renderQuiz() {
+    selected = null; checked = false;
+    questionEl.textContent = quiz[current].q;
+    optionsEl.innerHTML = "";
+    quiz[current].options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.className = "quiz-option";
+      button.type = "button";
+      button.textContent = String.fromCharCode(65 + index) + ". " + option;
+      button.addEventListener("click", () => {
+        if (checked) return;
+        selected = index;
+        document.querySelectorAll(".quiz-option").forEach(el => el.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+      optionsEl.appendChild(button);
+    });
+    feedbackEl.textContent = "";
+    checkBtn.hidden = false;
+    nextBtn.hidden = true;
+    checkBtn.disabled = false;
+  }
+  checkBtn.addEventListener("click", () => {
+    if (selected === null) { feedbackEl.textContent = "Please select an answer first."; return; }
+    checked = true;
+    if (selected === quiz[current].correct) {
+      feedbackEl.textContent = quiz[current].explanation;
+      feedbackEl.style.color = "#087368";
+    } else {
+      feedbackEl.textContent = "Not quite. Review the topic and try the next question.";
+      feedbackEl.style.color = "#b45309";
+    }
+    checkBtn.hidden = true;
+    nextBtn.hidden = false;
+    nextBtn.textContent = current === quiz.length - 1 ? "Restart Quiz" : "Next Question →";
+  });
+  nextBtn.addEventListener("click", () => {
+    current = current === quiz.length - 1 ? 0 : current + 1;
+    renderQuiz();
+  });
+  renderQuiz();
+
+  const backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", () => { backTop.style.display = window.scrollY > 400 ? "grid" : "none"; });
+  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.querySelectorAll(".navbar .nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+      const nav = document.getElementById("mainNav");
+      if (nav.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    });
+  });
+</script>
+</body>
+</html>
